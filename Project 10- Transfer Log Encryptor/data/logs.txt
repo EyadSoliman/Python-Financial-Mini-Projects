@@ -1,0 +1,8 @@
+{
+  "id": "TXN000",
+  "from": "Eyad",
+  "to": "Soliman",
+  "amount": 10000.0,
+  "currency": "CHF",
+  "timestamp": "2025-07-04 19:10:55"
+}

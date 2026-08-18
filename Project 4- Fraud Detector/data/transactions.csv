@@ -1,0 +1,6 @@
+id,sender,receiver,amount,country,time,is_fraud
+1,John,Alice,500,US,10:15,False
+2,Eve,Bob,10000,RU,03:00,True
+3,Tom,Anna,50,US,12:00,False
+4,Karen,Mike,7000,NG,02:30,True
+5,Eyad,Soliman,100000,EGP,10:00,True

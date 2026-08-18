@@ -1,0 +1,14 @@
+--- BEGIN ID DOCUMENT ---
+
+Name: Eyad Soliman
+Date of Birth: 2006-09-21
+Nationality: Egypt
+Document Number: EG72390018
+Place of Birth: Cairo
+Gender: Male
+Issued: 2020-06-01
+Expires: 2027-06-01
+
+Signature: E. Soliman
+
+--- END OF DOCUMENT ---

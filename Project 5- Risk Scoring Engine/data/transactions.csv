@@ -1,0 +1,11 @@
+id,sender,receiver,amount,sender_country,recipient_country,time
+1,Alice,Bob,4500,US,GB,13:45
+2,John,Eva,12000,RU,DE,01:15
+3,Sarah,Mike,6000,US,IR,03:00
+4,Linda,Tom,3000,US,US,15:30
+5,Alice,Bob,2000,US,GB,13:50
+6,Alice,Bob,1500,US,GB,13:55
+7,Alice,Bob,1700,US,GB,14:00
+8,Alice,Bob,1600,US,GB,14:05
+9,Alice,Bob,1900,US,GB,14:10
+10,Ali,Mohammed,8000,LB,SD,02:30

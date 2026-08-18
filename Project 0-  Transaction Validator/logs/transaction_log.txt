@@ -1,0 +1,3 @@
+Status: FAILED: Message: Currency not allowed in sender's country
+Status: VALID: Message: Transaction is valid
+Status: FAILED: Message: Currency not allowed in sender's country
