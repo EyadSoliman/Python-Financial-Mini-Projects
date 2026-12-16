@@ -19,7 +19,7 @@ These are independent learning projects and simulations. They do not connect to 
 | Fraud Detector | Python, CSV, conditional rules | Rule-based flagging; not ML |
 | Risk Scoring Engine | Python, CSV, weighted rule aggregation | Rule-based scoring; not ML |
 | Multi-Currency Wallet Simulator | Python, classes, dictionaries | Object-oriented simulation |
-| FX Rate Predictor | Python, manually implemented linear regression | Basic classical ML |
+| FX Rate Predictor | Python, Pandas, NumPy, manually implemented linear regression | Historical data analysis + basic classical ML |
 | KYC Extractor (Text-Based) | Python, regular expressions | Pattern-based text extraction; not OCR or model-based NLP |
 | Transfer Routing Engine | Python, weighted scoring and normalisation | Decision-logic simulation |
 | Transfer Log Encryptor | Python, cryptography / Fernet, JSON | Encryption demonstration |
@@ -33,7 +33,7 @@ These are independent learning projects and simulations. They do not connect to 
 python -m pip install -r requirements.txt
 ~~~
 
-Most projects use only the Python standard library. The Currency Rate Fetcher uses requests; the Transfer Log Encryptor uses cryptography.
+Most projects use only the Python standard library. The Currency Rate Fetcher uses requests, the Transfer Log Encryptor uses cryptography, and the FX Rate Predictor's analysis command uses pandas and numpy.
 
 ## Running the projects
 
@@ -82,7 +82,16 @@ An example environment file is provided as .env.example for reference. The proje
 
 ### FX Rate Predictor
 
-This project implements the basic ordinary least-squares linear regression formula directly in Python. It is an educational example, not a validated financial forecasting model. It does not include a train/test split, cross-validation, or model-performance metrics.
+The project includes two separate commands:
+
+~~~bash
+python main.py
+python analyze_fx_data.py USD EUR
+~~~
+
+The original prediction command uses a manually implemented ordinary least-squares linear regression formula. The analysis command uses pandas to load, clean, filter, sort, and summarise the CSV data. It uses NumPy arrays to calculate daily percentage changes, their average and standard deviation, and the observed minimum and maximum rates.
+
+The included CSV contains only a few sample observations. The analysis is an educational exercise in data processing and descriptive statistics, not a reliable market forecast. The regression example does not include a train/test split, cross-validation, or model-performance metrics.
 
 ### KYC Extractor
 
