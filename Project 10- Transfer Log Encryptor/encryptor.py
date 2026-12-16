@@ -1,41 +1,48 @@
-from cryptography.fernet import Fernet
+"""Encrypt transaction records locally with Fernet.
+
+This is a learning demonstration, not production key management.
+Only encrypted records are written by this module.
+"""
+from pathlib import Path
 import json
-import os
-from key_manager import load_key
 
-def encrypt_and_store(transaction, enc_filepath="encrypted_logs/secure_transactions.json.enc", plain_filepath="data/logs.txt"):
+from cryptography.fernet import Fernet, InvalidToken
+
+from key_manager import load_key, PROJECT_DIR
+
+DEFAULT_ENCRYPTED_PATH = PROJECT_DIR / "encrypted_logs" / "secure_transactions.json.enc"
+
+
+def encrypt_and_store(transaction, enc_filepath=DEFAULT_ENCRYPTED_PATH):
+    """Append a transaction to the encrypted JSON record.
+
+    Existing encrypted data is preserved. Invalid ciphertext or a mismatched
+    key causes a clear failure instead of silently resetting the record.
+    """
+    encrypted_path = Path(enc_filepath)
+
     try:
-        key = load_key()
-        fernet = Fernet(key)
+        fernet = Fernet(load_key())
+        transactions = []
 
-        # Load existing encrypted data
-        try:
-            with open(enc_filepath, "rb") as file:
-                encrypted_data = file.read()
-                if encrypted_data:
-                    decrypted_data = fernet.decrypt(encrypted_data).decode()
-                    transactions = json.loads(decrypted_data)
-                else:
-                    transactions = []
-        except (FileNotFoundError, Exception):
-            transactions = []
+        if encrypted_path.exists():
+            encrypted_data = encrypted_path.read_bytes()
+            if encrypted_data:
+                decrypted_data = fernet.decrypt(encrypted_data)
+                loaded = json.loads(decrypted_data.decode("utf-8"))
+                if not isinstance(loaded, list):
+                    raise ValueError("Encrypted record must contain a JSON list.")
+                transactions = loaded
 
-        # Append new transaction
         transactions.append(transaction)
-
-        # Encrypt and write to encrypted file
-        encrypted_json = fernet.encrypt(json.dumps(transactions).encode())
-        os.makedirs(os.path.dirname(enc_filepath), exist_ok=True)
-        with open(enc_filepath, "wb") as file:
-            file.write(encrypted_json)
-
-        # Also save plaintext log for human readability (optional)
-        log_entry = json.dumps(transaction, indent=2)
-        with open(plain_filepath, "a") as log_file:
-            log_file.write(log_entry + "\n")
-
+        encrypted_json = json.dumps(transactions, indent=2).encode("utf-8")
+        encrypted_path.parent.mkdir(parents=True, exist_ok=True)
+        encrypted_path.write_bytes(fernet.encrypt(encrypted_json))
         return True
 
-    except Exception as e:
-        print(f"Failed to log transaction: {e}")
+    except (InvalidToken, json.JSONDecodeError, UnicodeDecodeError, ValueError, OSError) as exc:
+        print(f"Unable to securely store transaction: {exc}")
+        return False
+    except Exception as exc:
+        print(f"Encryption operation failed: {exc}")
         return False

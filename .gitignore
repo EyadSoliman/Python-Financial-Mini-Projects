@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+**/secret.key
+*.pem
+*.p12
+
+# Runtime data and logs
+*.log
+**/logs/
+**/log/
+**/encrypted_logs/
+**/data/logs.txt
+*.tmp
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,9 +1,11 @@
-# This file contains the rules for the payment system, including allowed currencies and maximum transaction amounts.
+"""Rule-based transaction validation examples.
 
-# Define the allowed currencies and their corresponding countries
+These limits and currency-country mappings are illustrative, not financial
+or regulatory rules.
+"""
+
 ALLOWED_CURRENCIES = {
-    
-    "USD": ["US", "CA", "MX", "MYR", "CHF", "GBP"],
+    "USD": ["US"],
     "EUR": ["FR", "DE", "IT"],
     "GBP": ["GB"],
     "CHF": ["CH"],
@@ -11,9 +13,7 @@ ALLOWED_CURRENCIES = {
     "EGP": ["EG"],
 }
 
-# Define the maximum transaction amounts for each currency
 MAX_TRANSACTION = {
-    
     "USD": 10000,
     "EUR": 8800,
     "GBP": 7400,
@@ -22,29 +22,27 @@ MAX_TRANSACTION = {
     "EGP": 500000,
 }
 
+
 def is_currency_allowed(country, currency):
-    """
-    Check if the given currency is allowed for the specified country.
-    
-    Args:
-        country (str): The country code (e.g., 'US', 'MY').
-        currency (str): The currency code (e.g., 'USD', 'MYR').
-    
-    Returns:
-        bool: True if the currency is allowed, False otherwise.
-    """
-    return currency in ALLOWED_CURRENCIES and country in ALLOWED_CURRENCIES[currency]
+    """Return whether a currency is listed for a country code."""
+    if not isinstance(country, str) or not isinstance(currency, str):
+        return False
+
+    country = country.strip().upper()
+    currency = currency.strip().upper()
+    return country in ALLOWED_CURRENCIES.get(currency, [])
 
 
 def is_amount_within_limit(currency, amount):
-    """
-    Check if the transaction amount is within the allowed limit for the specified currency.
-    
-    Args:
-        currency (str): The currency code (e.g., 'USD', 'EUR').
-        amount (float): The transaction amount.
-        
-    Returns:
-        bool: True if the amount is within the limit, False otherwise.
-    """
-    return currency in MAX_TRANSACTION and amount <= MAX_TRANSACTION[currency]
+    """Return whether a positive amount is within the illustrative limit."""
+    if not isinstance(currency, str):
+        return False
+
+    try:
+        amount = float(amount)
+    except (TypeError, ValueError):
+        return False
+
+    currency = currency.strip().upper()
+    limit = MAX_TRANSACTION.get(currency)
+    return limit is not None and 0 < amount <= limit
